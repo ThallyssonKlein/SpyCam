@@ -68,3 +68,7 @@ Built with Kotlin, CameraX, Coroutines/Flow and Timber. Tests use JUnit 5, MockK
 ## Responsible use
 
 Recording people without their knowledge or consent is illegal in many places. Use SpyCam only where you have the right to record, and follow your local laws.
+
+## License
+
+Released under the [MIT License](LICENSE).
