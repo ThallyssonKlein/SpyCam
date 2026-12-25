@@ -43,6 +43,7 @@ Everything is under `app/src/main/java/com/tk/spycam/`. The logic lives in small
 - **State flips on CameraX events.** `RecordingStateHolder` becomes `Recording` on the `Start` event and `Idle` when the session's flow ends (`finally`), so the UI reflects the real recording, not the tap.
 - **Only one lens records at a time.** `RecordingSession.start` ignores a start while a recording job is active, and `CameraXRecorder` calls `unbindAll()` before binding.
 - **Storage is SDK-gated.** Output uses `MediaStore` with `RELATIVE_PATH` on API >= 29; `WRITE_EXTERNAL_STORAGE` is capped at `maxSdkVersion="28"`.
-- **Project rules** live in `.claude/rules/` (clean code, observability, testing, verify-after-edit). Logs use Timber with a `[ClassName]` prefix; tests keep mocks inside each test function.
+- **Project rules** are skills in `.claude/skills/rule-*/` (clean code, observability, testing, project setup), loaded on demand by their description. Logs use Timber with a `[ClassName]` prefix; tests keep mocks inside each test function.
+- **Always verify:** after editing Kotlin or resource files, load the `rule-verify-after-edit` skill and pass its checks before calling the task done.
 
 User-facing strings live in `app/src/main/res/values/strings.xml`; the single layout is `activity_main.xml`.
